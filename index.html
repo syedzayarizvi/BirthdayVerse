@@ -1,0 +1,74 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BirthdayVerse | Unlock Your Surprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="container">
+        <div class="card">
+
+            <div class="gift">🎁</div>
+
+            <h1>BirthdayVerse</h1>
+
+            <h2>A Little Surprise Awaits You!</h2>
+
+            <p class="description">
+                Someone has prepared something special for you.
+                Enter your details to unlock the surprise.
+            </p>
+
+            <form id="loginForm">
+
+                <div class="input-group">
+                    <label for="username">Your Name</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your name"
+                        required
+                    >
+                </div>
+
+                 
+                <div class="input-group">
+                  <label for="password">Secret Password</label>
+
+                  <div class="password-box">
+                    <input
+                       type="password"
+                       id="password"
+                       placeholder="Enter your password"
+                       required
+                       >
+
+                      <button type="button" id="togglePassword" class="eye-btn">
+                        👁️
+                      </button>
+                  </div>
+                </div>
+
+
+                <button type="submit">
+                    Unlock Your Surprise ✨
+                </button>
+
+                <p id="message"></p>
+
+            </form>
+
+            <div class="footer">
+                Made with ❤️ just for you
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,210 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #141e30, #5b21b6);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.quiz-container {
+    width: 90%;
+    max-width: 550px;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    text-align: center;
+}
+
+.quiz-container h1 {
+    margin-bottom: 15px;
+    color: #d8b4fe;
+}
+
+.quiz-container p {
+    margin-bottom: 30px;
+}
+
+.quiz-container h3 {
+    margin-bottom: 20px;
+}
+
+.quiz-container input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: none;
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+.quiz-container button {
+    padding: 14px 25px;
+    background: #a855f7;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+.progress-container {
+    width: 100%;
+    height: 10px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 20px;
+    margin: 20px 0 10px;
+    overflow: hidden;
+}
+
+#progressBar {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+#progressText {
+    font-size: 13px;
+    color: #e9d5ff;
+    margin-bottom: 20px;
+}
+
+#timer {
+    display: inline-block;
+    padding: 10px 20px;
+    margin: 10px 0 20px;
+    border-radius: 30px;
+    background: rgba(168, 85, 247, 0.2);
+    border: 1px solid #a855f7;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#birthdaySurprise {
+    margin-top: 25px;
+    padding: 25px 15px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #581c87, #be185d);
+    animation: surpriseFade 1s ease;
+}
+
+#birthdaySurprise h1 {
+    color: #ffffff;
+    font-size: 30px;
+    margin-bottom: 15px;
+}
+
+#birthdaySurprise h2 {
+    color: #fce7f3;
+    margin: 15px 0;
+}
+
+#birthdaySurprise p {
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.birthday-cake {
+    font-size: 75px;
+    margin: 20px;
+    animation: cakeBounce 1.5s infinite;
+}
+
+#surpriseBtn {
+    background: linear-gradient(90deg, #a855f7, #ec4899);
+    color: white;
+    padding: 14px 25px;
+    border: none;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+@keyframes cakeBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-12px); }
+}
+
+@keyframes surpriseFade {
+    from { opacity: 0; transform: scale(0.9); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+#confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+.confetti {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    opacity: 0.9;
+    animation: confettiFall 4s linear forwards;
+}
+
+@keyframes confettiFall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+#friendName {
+    animation: nameGlow 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 10px #ff69b4,
+                 0 0 20px #ec4899,
+                 0 0 30px #a855f7;
+    letter-spacing: 1px;
+}
+
+@keyframes nameGlow {
+    from {
+        transform: scale(1);
+        text-shadow: 0 0 10px #ff69b4;
+    }
+
+    to {
+        transform: scale(1.08);
+        text-shadow: 0 0 20px #ff69b4,
+                     0 0 35px #a855f7;
+    }
+}
+
+#birthdaySurprise {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 25px rgba(236, 72, 153, 0.4);
+    animation: surpriseGlow 3s ease-in-out infinite alternate;
+}
+
+@keyframes surpriseGlow {
+    from {
+        box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
+    }
+    to {
+        box-shadow: 0 0 35px rgba(168, 85, 247, 0.8);
+    }
+}

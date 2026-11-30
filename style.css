@@ -1,0 +1,220 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #090916, #17102f, #241044);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: white;
+}
+
+.container {
+    width: 100%;
+    max-width: 440px;
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(15px);
+    padding: 40px 30px;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: 0 0 40px rgba(130, 70, 255, 0.15);
+}
+
+.gift {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+h1 {
+    font-size: 34px;
+    color: #c6a7ff;
+    margin-bottom: 12px;
+}
+
+h2 {
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.description {
+    color: #bdb6d0;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 28px;
+}
+
+.input-group {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+label {
+    display: block;
+    font-size: 14px;
+    margin-bottom: 9px;
+}
+
+input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid #554477;
+    background: #171329;
+    color: white;
+    outline: none;
+    font-size: 14px;
+}
+
+input:focus {
+    border-color: #a77aff;
+    box-shadow: 0 0 10px #8b5cf6;
+}
+
+button {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #7044d9, #a45bfa);
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 20px #7044d9;
+}
+
+#message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.footer {
+    margin-top: 30px;
+    color: #a9a0bd;
+    font-size: 12px;
+}
+
+/* Animated Stars Background */
+
+.stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+
+    background-image:
+        radial-gradient(2px 2px at 20% 30%, white, transparent),
+        radial-gradient(2px 2px at 70% 20%, #c6a7ff, transparent),
+        radial-gradient(2px 2px at 40% 80%, white, transparent),
+        radial-gradient(3px 3px at 85% 65%, #c6a7ff, transparent),
+        radial-gradient(2px 2px at 15% 70%, white, transparent);
+
+    background-size: 350px 350px;
+    animation: starMove 15s linear infinite;
+}
+
+@keyframes starMove {
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-350px);
+    }
+}
+
+/* Password Show Hide */
+
+.password-box {
+    position: relative;
+}
+
+.password-box input {
+    padding-right: 50px;
+}
+
+.eye-btn {
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    padding: 5px;
+    background: transparent;
+    box-shadow: none;
+    font-size: 18px;
+}
+
+.eye-btn:hover {
+    transform: translateY(-50%);
+    box-shadow: none;
+}
+
+/* Floating Gift Animation */
+
+.gift {
+    display: inline-block;
+    animation: giftFloat 3s ease-in-out infinite;
+}
+
+@keyframes giftFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+/* Card Glow Effect */
+
+.card {
+    animation: cardGlow 3s ease-in-out infinite;
+}
+
+@keyframes cardGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(130, 70, 255, 0.15);
+    }
+
+    50% {
+        box-shadow:
+            0 0 25px rgba(130, 70, 255, 0.4),
+            0 0 50px rgba(130, 70, 255, 0.2);
+    }
+}
+
+/* Button Glow Animation */
+
+button[type="submit"] {
+    animation: buttonGlow 2s ease-in-out infinite;
+}
+
+@keyframes buttonGlow {
+    0%, 100% {
+        box-shadow: 0 0 5px #7044d9;
+    }
+
+    50% {
+        box-shadow:
+            0 0 15px #a45bfa,
+            0 0 30px #7044d9;
+    }
+}

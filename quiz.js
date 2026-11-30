@@ -1,0 +1,302 @@
+
+// BirthdayVerse - Interactive Birthday Quiz
+
+const questions = [
+    {
+        question: "1. What is your friend's favourite colour?",
+        options: ["Red", "Blue", "Black", "Pink"],
+        answer: "Blue"
+    },
+    {
+        question: "2. What is your friend's favourite food?",
+        options: ["Pizza", "Burger", "Biryani", "Pasta"],
+        answer: "Pizza"
+    },
+    {
+        question: "3. What is your friend's favourite hobby?",
+        options: ["Reading", "Music", "Gaming", "Dancing"],
+        answer: "Gaming"
+    },
+    {
+        question: "4. Which season does your friend like?",
+        options: ["Summer", "Winter", "Rainy", "Spring"],
+        answer: "Winter"
+    },
+    {
+        question: "5. What is your friend's favourite animal?",
+        options: ["Cat", "Dog", "Rabbit", "Lion"],
+        answer: "Cat"
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let selectedAnswer = "";
+
+let timeLeft = 15;
+let timerInterval;
+const timerElement = document.getElementById("timer");
+
+const questionElement = document.getElementById("question");
+const optionsElement = document.getElementById("options");
+const nextBtn = document.getElementById("nextBtn");
+
+const quizBox = document.getElementById("quizBox");
+const resultBox = document.getElementById("resultBox");
+
+// Open Birthday Surprise
+
+document.getElementById("surpriseBtn").addEventListener("click", function() {
+
+    document.getElementById("surpriseBtn").style.display = "none";
+
+    document.querySelector(".quiz-container > h1").style.display = "none";
+    
+    document.querySelector(".quiz-container > p").style.display = "none";
+
+    document.querySelector("#resultBox > h2").style.display = "none";
+    
+    document.getElementById("score").style.display = "none";
+    
+    document.getElementById("resultMessage").style.display = "none";
+    
+    document.querySelector("#resultBox button[onclick='restartQuiz()']").style.display = "none";
+    
+    document.getElementById("resultMessage").style.display = "none";
+
+    document.getElementById("birthdaySurprise").style.display = "block";
+
+    createConfetti();
+
+});
+
+// Display Question
+
+// Start Quiz Timer
+
+function startTimer() {
+
+    clearInterval(timerInterval);
+
+    timeLeft = 15;
+    timerElement.textContent = "⏱️ Time Left: " + timeLeft + "s";
+
+    timerElement.style.background = "rgba(168, 85, 247, 0.2)";
+    timerElement.style.borderColor = "#a855f7";
+    timerElement.style.color = "#ffffff";
+
+    timerInterval = setInterval(function() {
+
+        timeLeft--;
+
+        timerElement.textContent =
+            "⏱️ Time Left: " + timeLeft + "s";
+
+            if (timeLeft <= 5) {
+    timerElement.style.background = "rgba(220, 38, 38, 0.3)";
+    timerElement.style.borderColor = "#ef4444";
+    timerElement.style.color = "#fca5a5";
+} else {
+    timerElement.style.background = "rgba(168, 85, 247, 0.2)";
+    timerElement.style.borderColor = "#a855f7";
+    timerElement.style.color = "#ffffff";
+}
+
+        if (timeLeft <= 0) {
+
+            clearInterval(timerInterval);
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                showQuestion();
+            } else {
+                showResult();
+            }
+
+        }
+
+    }, 1000);
+
+}
+
+function showQuestion() {
+
+    selectedAnswer = "";
+    startTimer();
+    nextBtn.disabled = true;
+
+    const current = questions[currentQuestion];
+
+    // Update Progress Bar
+
+const progress = ((currentQuestion + 1) / questions.length) * 100;
+
+document.getElementById("progressBar").style.width = progress + "%";
+
+document.getElementById("progressText").textContent =
+    "Question " + (currentQuestion + 1) + " of " + questions.length;
+
+    questionElement.textContent = current.question;
+    optionsElement.innerHTML = "";
+
+    current.options.forEach(function(option) {
+
+        const button = document.createElement("button");
+
+        button.textContent = option;
+        button.className = "option-btn";
+
+        
+button.addEventListener("click", function() {
+    clearInterval(timerInterval);
+
+    selectedAnswer = option;
+
+    document.querySelectorAll(".option-btn")
+        .forEach(btn => {
+            btn.disabled = true;
+            btn.style.background = "";
+        });
+
+    if (selectedAnswer === current.answer) {
+        button.style.background = "#16a34a";
+        button.textContent = "✓ " + option;
+    } else {
+        button.style.background = "#dc2626";
+        button.textContent = "✗ " + option;
+
+        // Show correct answer in green
+        document.querySelectorAll(".option-btn")
+            .forEach(btn => {
+                if (btn.textContent === current.answer) {
+                    btn.style.background = "#16a34a";
+                    btn.textContent = "✓ " + current.answer;
+                }
+            });
+    }
+
+    nextBtn.disabled = false;
+
+});
+
+
+        optionsElement.appendChild(button);
+
+    });
+
+}
+
+// Next Question
+
+nextBtn.addEventListener("click", function() {
+
+    if (selectedAnswer === "") return;
+
+    clearInterval(timerInterval);
+
+    if (selectedAnswer === questions[currentQuestion].answer) {
+        score++;
+    }
+
+    currentQuestion++;
+
+    if (currentQuestion < questions.length) {
+        showQuestion();
+    } else {
+        showResult();
+    }
+
+});
+
+// Show Final Result
+
+function showResult() {
+
+    quizBox.style.display = "none";
+    const loggedFriend = JSON.parse(
+    sessionStorage.getItem("birthdayVerseLoggedFriend")
+);
+
+if (loggedFriend) {
+    document.getElementById("friendName").textContent =
+        "Dear " + loggedFriend.name + " ❤️";
+}
+if (loggedFriend && loggedFriend.message) {
+    document.getElementById("birthdayMessage").textContent =
+        loggedFriend.message;
+}
+    resultBox.style.display = "block";
+
+    document.getElementById("score").textContent =
+        "Your Score: " + score + " / " + questions.length;
+
+    let message = "";
+
+    if (score === 5) {
+        message = "Amazing! You know your friend very well! ❤️";
+    } else if (score >= 3) {
+        message = "Great! You know your friend quite well! 🎉";
+    } else {
+        message = "Keep learning more about your friend! 😊";
+    }
+
+    document.getElementById("resultMessage").textContent = message;
+
+}
+
+// Restart Quiz
+
+function restartQuiz() {
+
+    currentQuestion = 0;
+    score = 0;
+
+    quizBox.style.display = "block";
+    resultBox.style.display = "none";
+
+    showQuestion();
+
+}
+
+// Start Quiz
+
+showQuestion();
+
+
+// Birthday Confetti Effect
+
+function createConfetti() {
+
+    const container = document.getElementById("confetti-container");
+
+    const colors = [
+        "#ff0000",
+        "#ffff00",
+        "#00ff00",
+        "#00bfff",
+        "#ff69b4",
+        "#a855f7"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        const confetti = document.createElement("div");
+
+        confetti.className = "confetti";
+
+        confetti.style.left = Math.random() * 100 + "vw";
+
+        confetti.style.backgroundColor =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        confetti.style.animationDuration =
+            (3 + Math.random() * 3) + "s";
+
+        container.appendChild(confetti);
+
+        setTimeout(function() {
+            confetti.remove();
+        }, 6000);
+    }
+}

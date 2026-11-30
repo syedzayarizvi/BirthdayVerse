@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BirthdayVerse Quiz</title>
+    <link rel="stylesheet" href="quiz.css">
+</head>
+<body>
+
+    <div class="quiz-container">
+
+        <h1>🎂 Birthday Quiz</h1>
+        <p>How well do you know your friend?</p>
+
+        <div id="quizBox">
+
+
+<div class="progress-container">
+    <div id="progressBar"></div>
+</div>
+
+<p id="progressText">Question 1 of 5</p>
+<p id="timer">⏱️ Time Left: 15s</p>
+
+
+            <h3 id="question">Question will appear here</h3>
+
+            <div id="options"></div>
+
+            <button id="nextBtn" disabled>
+                Next Question →
+            </button>
+
+        </div>
+
+        <div id="resultBox" style="display: none;">
+
+            <button id="surpriseBtn">
+    🎁 Open Your Birthday Surprise
+</button>
+
+            <div id="birthdaySurprise" style="display: none;">
+
+    <h1>🎉 Happy Birthday! 🎂</h1>
+
+    <h2 id="friendName"></h2>
+
+    <p id="birthdayMessage">
+        May your life be filled with happiness, success and endless smiles! ❤️
+    </p>
+
+    <div class="birthday-cake">🎂</div>
+
+    <h2>✨ Have an Amazing Birthday! ✨</h2>
+
+</div>
+
+
+            <h2>🎉 Quiz Completed!</h2>
+            <h3 id="score"></h3>
+            <p id="resultMessage"></p>
+
+            <button onclick="restartQuiz()">
+                Play Again 🔄
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Birthday Confetti Animation -->
+<div id="confetti-container"></div>
+
+    <script src="quiz.js"></script>
+
+</body>
+</html>

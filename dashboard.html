@@ -1,0 +1,152 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BirthdayVerse | Admin Dashboard</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <header class="topbar">
+            <h1>🎁 BirthdayVerse</h1>
+            <button id="logoutBtn">Logout ↗</button>
+        </header>
+
+        <main class="main-content">
+
+            <section class="welcome">
+                <p>ADMIN CONTROL PANEL</p>
+                <h2>Welcome Back, Admin! 👋</h2>
+                <span>Manage your friends and their birthday surprises.</span>
+            </section>
+
+            <section class="stats">
+
+                <div class="stat-card">
+                    <h3>Total Friends</h3>
+                    <p>0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Birthday Wishes</h3>
+                    <p>0</p>
+                </div>
+
+                <div class="stat-card">
+                    <h3>Surprises Created</h3>
+                    <p>0</p>
+                </div>
+
+            </section>
+
+            <section class="friends-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>My Friends ❤️</h2>
+                        <p>Manage your special people.</p>
+                    </div>
+
+                    <button id="addFriendBtn">
+                        + Add Friend
+                    </button>
+                </div>
+
+                <div class="friend-grid" id="friendGrid">
+
+                    <div class="empty-state">
+                        <div>🎂</div>
+                        <h3>No Friends Added Yet</h3>
+                        <p>Add your first friend to create a birthday surprise!</p>
+                    </div>
+
+                </div>
+
+            </section>
+         
+<!-- Add Friend Modal -->
+
+<div class="modal-overlay" id="friendModal">
+
+    <div class="modal-box">
+
+        <div class="modal-header">
+            <h2>🎂 Add New Friend</h2>
+            <button type="button" id="closeModal">✕</button>
+        </div>
+
+        <p class="modal-subtitle">
+            Create a special birthday surprise for your friend.
+        </p>
+
+        <form id="friendForm">
+
+            <label>Friend's Name</label>
+            <input
+                type="text"
+                id="friendName"
+                placeholder="Enter friend's name"
+                required
+            >
+
+            <label>Birthday Date</label>
+            <input
+                type="date"
+                id="friendBirthday"
+                required
+            >
+
+            <label>Unique Secret Password</label>
+            <input
+                type="password"
+                id="friendPassword"
+                placeholder="Create a secret password"
+                required
+            >
+
+            <label>Personal Birthday Message</label>
+            <textarea
+                id="friendMessage"
+                placeholder="Write something special..."
+                rows="3"
+                required
+            ></textarea>
+
+            <div class="modal-buttons">
+
+                <button type="button" id="cancelBtn">
+                    Cancel
+                </button>
+
+                <button type="submit" id="saveFriendBtn">
+                    Save Friend 🎁
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+        </main>
+
+        <footer>
+            Made with ❤️ | BirthdayVerse Admin Panel
+        </footer>
+
+    </div>
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>
