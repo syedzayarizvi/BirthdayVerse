@@ -27,6 +27,7 @@ app.use(cors({
 app.use("/api/friends", friendRoutes);
 app.use("/api/admin", adminRoutes);
 
+
 // MongoDB Connection
 mongoose.connect(process.env.MONGO_URI)
     .then(async () => {
@@ -43,12 +44,21 @@ mongoose.connect(process.env.MONGO_URI)
                     12
                 );
 
-                admin = await Admin.create({
+                await Admin.create({
                     username: process.env.ADMIN_USERNAME,
                     password: hashedPassword
                 });
 
                 console.log("Admin account created successfully!");
+            } else if (process.env.RESET_ADMIN_PASSWORD === "true") {
+                admin.password = await bcrypt.hash(
+                    process.env.ADMIN_PASSWORD,
+                    12
+                );
+
+                await admin.save();
+
+                console.log("Admin password reset successfully!");
             }
 
         } catch (error) {
@@ -58,6 +68,7 @@ mongoose.connect(process.env.MONGO_URI)
     .catch((error) => {
         console.error("MongoDB Connection Failed:", error.message);
     });
+
 // Test Route
 app.get("/", (req, res) => {
     res.send("🎂 BirthdayVerse Backend is Running!");
