@@ -1,21 +1,62 @@
+// Verify Friend Login
+const friendToken = sessionStorage.getItem("birthdayVerseFriendToken");
 
+if (!friendToken) {
+    window.location.href = "index.html";
+}
+
+// Verify Friend Token with Backend
+async function verifyFriendSession() {
+    try {
+        const response = await fetch(
+            "https://birthdayverse-4y8q.onrender.com/api/friends/profile",
+            {
+                headers: {
+                    "Authorization": `Bearer ${friendToken}`
+                }
+            }
+        );
+
+        if (!response.ok) {
+            sessionStorage.removeItem("birthdayVerseFriendToken");
+            sessionStorage.removeItem("birthdayVerseLoggedFriend");
+
+            if (response.status === 401) {
+                alert("Your session has expired. Please login again.");
+            } else {
+                alert("Unable to verify your session. Please login again.");
+            }
+
+            window.location.href = "index.html";
+            return false;
+        }
+
+        return true;
+
+    } catch (error) {
+        sessionStorage.removeItem("birthdayVerseFriendToken");
+        sessionStorage.removeItem("birthdayVerseLoggedFriend");
+        window.location.href = "index.html";
+        return false;
+    }
+}
 // BirthdayVerse - Interactive Birthday Quiz
 
 const questions = [
     {
         question: "1. What is your friend's favourite colour?",
-        options: ["Red", "Blue", "Black", "Pink"],
-        answer: "Blue"
+        options: ["White", "Blue", "Black", "Pink"],
+        answer: "White"
     },
     {
         question: "2. What is your friend's favourite food?",
         options: ["Pizza", "Burger", "Biryani", "Pasta"],
-        answer: "Pizza"
+        answer: "Biryani"
     },
     {
-        question: "3. What is your friend's favourite hobby?",
-        options: ["Reading", "Music", "Gaming", "Dancing"],
-        answer: "Gaming"
+        question: "3. What is your friend's favourite subject?",
+        options: ["Science", "Maths", "English", "Computer"],
+        answer: "Maths"
     },
     {
         question: "4. Which season does your friend like?",
@@ -25,7 +66,7 @@ const questions = [
     {
         question: "5. What is your friend's favourite animal?",
         options: ["Cat", "Dog", "Rabbit", "Lion"],
-        answer: "Cat"
+        answer: "Lion"
     }
 ];
 
@@ -211,20 +252,41 @@ nextBtn.addEventListener("click", function() {
 
 // Show Final Result
 
-function showResult() {
+async function showResult() {
 
     quizBox.style.display = "none";
-    const loggedFriend = JSON.parse(
-    sessionStorage.getItem("birthdayVerseLoggedFriend")
-);
+    let loggedFriend;
 
-if (loggedFriend) {
+try {
+    const response = await fetch("https://birthdayverse-4y8q.onrender.com/api/friends/profile", {
+            headers: {
+                "Authorization": `Bearer ${friendToken}`
+            }
+        }
+    );
+
+    if (!response.ok) {
+        throw new Error("Session expired. Please login again.");
+    }
+
+    loggedFriend = await response.json();
+
+    sessionStorage.setItem(
+        "birthdayVerseLoggedFriend",
+        JSON.stringify(loggedFriend)
+    );
+
     document.getElementById("friendName").textContent =
         "Dear " + loggedFriend.name + " ❤️";
-}
-if (loggedFriend && loggedFriend.message) {
+
     document.getElementById("birthdayMessage").textContent =
         loggedFriend.message;
+
+} catch (error) {
+    alert(error.message);
+    sessionStorage.clear();
+    window.location.href = "index.html";
+    return;
 }
     resultBox.style.display = "block";
 
@@ -259,10 +321,35 @@ function restartQuiz() {
 
 }
 
-// Start Quiz
+// Start Quiz After Backend Verification
 
-showQuestion();
+async function startVerifiedQuiz() {
+    const isValid = await verifyFriendSession();
 
+    if (isValid) {
+        showQuestion();
+    }
+}
+
+startVerifiedQuiz();
+
+// Recheck session when returning to quiz page
+window.addEventListener("pageshow", function(event) {
+    if (event.persisted) {
+        verifyFriendSession();
+    }
+});
+
+// Friend Logout
+const friendLogoutBtn = document.getElementById("friendLogoutBtn");
+
+friendLogoutBtn.addEventListener("click", function() {
+    sessionStorage.removeItem("birthdayVerseFriendToken");
+    sessionStorage.removeItem("birthdayVerseLoggedFriend");
+    sessionStorage.removeItem("birthdayVerseTargetFriend");
+
+    window.location.href = "index.html";
+});
 
 // Birthday Confetti Effect
 

@@ -33,8 +33,9 @@ togglePassword.addEventListener("click", function() {
 
 });
 
-// Friend Login Verification
-form.addEventListener("submit", function(event) {
+
+// Backend Friend Login
+form.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
@@ -45,78 +46,65 @@ form.addEventListener("submit", function(event) {
     const password = passwordInput.value;
 
     if (!name || !password) {
-
         message.textContent = "Please enter your details!";
         message.style.color = "#ff7777";
-
         return;
     }
 
-    // Get registered friends
-    const friends = JSON.parse(
-        localStorage.getItem(STORAGE_KEY) || "[]"
-    );
+    submitButton.disabled = true;
+    submitButton.textContent = "Checking Details...";
 
-    
-// Get Friend ID from Unique Birthday Link
-const targetFriend = JSON.parse(
-    sessionStorage.getItem("birthdayVerseTargetFriend") || "null"
-);
+    try {
+        const response = await fetch("https://birthdayverse-4y8q.onrender.com/api/friends/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify({
+                name,
+                password,
+                friendId: sessionStorage.getItem("birthdayVerseTargetFriend")
+                })
+            }
+        );
 
-// Find matching friend
-const matchedFriend = friends.find(function(friend) {
+        const data = await response.json();
 
-    const correctFriend =
-        targetFriend
-            ? String(friend.id) === String(targetFriend.id)
-            : friend.name.trim().toLowerCase() === name.toLowerCase();
+        if (!response.ok) {
+            throw new Error(
+                data.message || "Incorrect name or password!"
+            );
+        }
 
-    return (
-        correctFriend &&
-        friend.name.trim().toLowerCase() === name.toLowerCase() &&
-        friend.password === password
-    );
+        // Store Friend JWT Token
+        sessionStorage.setItem(
+            "birthdayVerseFriendToken",
+            data.token
+        );
+        sessionStorage.removeItem("birthdayVerseTargetFriend");
 
-});
+        // Store logged-in Friend Details
+        sessionStorage.setItem(
+            "birthdayVerseLoggedFriend",
+            JSON.stringify(data.friend)
+        );
 
+        message.textContent = "Welcome, " + data.friend.name + "! 🎉";
+        message.style.color = "#a7ffbd";
 
-    // Invalid Login
-    if (!matchedFriend) {
+        submitButton.textContent = "Preparing Your Surprise... 🎁";
 
-        message.textContent =
-            "Incorrect name or password! Try again. ❌";
+        setTimeout(function() {
+            window.location.href = "quiz.html";
+        }, 1500);
 
+    } catch (error) {
+        message.textContent = error.message;
         message.style.color = "#ff7777";
 
-        return;
+        submitButton.disabled = false;
+        submitButton.textContent = "Login";
     }
 
-    // Successful Login
-    submitButton.disabled = true;
-
-    submitButton.textContent =
-        "Preparing Your Surprise... 🎁";
-
-    message.textContent =
-        "Welcome, " + matchedFriend.name + "! 🎉";
-
-    message.style.color = "#a7ffbd";
-
-    // Store logged-in friend details
-    sessionStorage.setItem(
-        "birthdayVerseLoggedFriend",
-        JSON.stringify({
-            id: matchedFriend.id,
-            name: matchedFriend.name,
-            message: matchedFriend.message
-            })
-    );
-
-    // Next page will be created in the next step
-    setTimeout(function() {
-
-        window.location.href = "quiz.html";
-
-    }, 1500);
-
 });
+

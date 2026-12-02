@@ -20,10 +20,15 @@ const friendBirthday = document.getElementById("friendBirthday");
 const friendPassword = document.getElementById("friendPassword");
 const friendMessage = document.getElementById("friendMessage");
 
-// Storage
-const STORAGE_KEY = "birthdayVerseFriends";
+// Backend Authentication
+const API_URL = "https://birthdayverse-4y8q.onrender.com/api";
+const adminToken = sessionStorage.getItem("birthdayVerseAdminToken");
 
-let friends = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+if (!adminToken) {
+    window.location.href = "admin.html";
+}
+
+let friends = [];
 
 // Edit mode
 let editingFriendId = null;
@@ -37,10 +42,32 @@ const originalButtonText = submitBtn
     ? submitBtn.textContent
     : "";
 
-// Save data
-function saveFriends() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(friends));
+
+// Load Friends from Backend
+async function loadFriends() {
+
+    try {
+        const response = await fetch(`${API_URL}/friends`, {
+            method: "GET",
+            headers: {
+                "Authorization": `Bearer ${adminToken}`
+            }
+        });
+
+        if (!response.ok) {
+            throw new Error("Unable to load friends");
+        }
+
+        friends = await response.json();
+
+        displayFriends();
+
+    } catch (error) {
+        console.error("Error:", error);
+        alert("Unable to load friends from server!");
+    }
 }
+
 
 // Open Add Friend Modal
 addFriendBtn.addEventListener("click", function() {
@@ -82,8 +109,10 @@ friendModal.addEventListener("click", function(event) {
 
 });
 
-// Add or Update Friend
-friendForm.addEventListener("submit", function(event) {
+
+
+// Add or Update Friend through Backend
+friendForm.addEventListener("submit", async function(event) {
 
     event.preventDefault();
 
@@ -92,70 +121,71 @@ friendForm.addEventListener("submit", function(event) {
     const password = friendPassword.value;
     const message = friendMessage.value.trim();
 
-    if (!name || !birthday || !password || !message) {
+    if (!name || !birthday || !message) {
         alert("Please fill all the details!");
         return;
     }
 
-    // Check duplicate password
-    const duplicatePassword = friends.some(function(friend) {
-
-        return friend.password === password &&
-               friend.id !== editingFriendId;
-
-    });
-
-    if (duplicatePassword) {
-        alert("This password is already used!");
+    if (editingFriendId === null && !password) {
+        alert("Please enter a password!");
         return;
     }
 
-    if (editingFriendId !== null) {
-
-        // Update existing friend
-        friends = friends.map(function(friend) {
-
-            if (friend.id === editingFriendId) {
-
-                return {
-                    ...friend,
-                    name: name,
-                    birthday: birthday,
-                    password: password,
-                    message: message
-                };
-
-            }
-
-            return friend;
-
-        });
-
-        alert("Friend updated successfully! 🎉");
-
-    } else {
-
-        // Create new friend
-        const newFriend = {
-            id: Date.now(),
-            name: name,
-            birthday: birthday,
-            password: password,
-            message: message
-        };
-
-        friends.push(newFriend);
-
-        alert("Friend added successfully! 🎉");
+    if (editingFriendId === null && password.length < 8) {
+        alert("Password must be at least 8 characters!");
+        return;
     }
 
-    saveFriends();
+    try {
+        const isEditing = editingFriendId !== null;
 
-    displayFriends();
+        const response = await fetch(
+            isEditing
+                ? `${API_URL}/friends/${editingFriendId}`
+                : `${API_URL}/friends/register`,
+            {
+                method: isEditing ? "PUT" : "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${adminToken}`
+                },
+                body: JSON.stringify({
+                    name,
+                    birthday,
+                    message,
+                    ...(isEditing ? {} : { password })
+                })
+            }
+        );
 
-    closeFriendModal();
+        const data = await response.json();
+
+       if (response.status === 401) {
+    sessionStorage.removeItem("birthdayVerseAdminToken");
+    alert("Your session has expired. Please login again.");
+    window.location.href = "admin.html";
+    return;
+}
+
+if (!response.ok) {
+    throw new Error("Unable to load friends");
+}
+
+        alert(isEditing
+            ? "Friend updated successfully! 🎉"
+            : "Friend added successfully! 🎉"
+        );
+
+        await loadFriends();
+        closeFriendModal();
+
+    } catch (error) {
+        alert(error.message);
+    }
 
 });
+
+
 
 // Display Friends
 function displayFriends() {
@@ -204,6 +234,55 @@ function displayFriends() {
         deleteBtn.type = "button";
         deleteBtn.textContent = "🗑️ Delete";
         deleteBtn.className = "delete-btn";
+        const resetPasswordBtn = document.createElement("button");
+        resetPasswordBtn.type = "button";
+        resetPasswordBtn.textContent = "🔐 Reset Password";
+        resetPasswordBtn.className = "edit-btn";
+
+        // Reset Friend Password
+resetPasswordBtn.addEventListener("click", async function() {
+
+    const newPassword = prompt(
+        "Enter new password for " + friend.name + " (minimum 8 characters):"
+    );
+
+    if (newPassword === null) {
+        return;
+    }
+
+    if (newPassword.length < 8) {
+        alert("Password must be at least 8 characters.");
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            `${API_URL}/friends/${friend._id || friend.id}/password`,
+            {
+                method: "PUT",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${adminToken}`
+                },
+                body: JSON.stringify({
+                    newPassword: newPassword
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Password reset failed");
+        }
+
+        alert("Friend password reset successfully! 🔐");
+
+    } catch (error) {
+        alert(error.message);
+    }
+
+});
 
         // Copy Birthday Link
 const linkBtn = document.createElement("button");
@@ -216,7 +295,7 @@ linkBtn.addEventListener("click", async function() {
     const birthdayLink =
         window.location.origin +
         window.location.pathname.replace("dashboard.html", "birthday.html") +
-        "?id=" + friend.id;
+        "?id=" + (friend._id || friend.id);
 
     try {
         await navigator.clipboard.writeText(birthdayLink);
@@ -227,15 +306,18 @@ linkBtn.addEventListener("click", async function() {
 
 });
 
+        
         // Edit Friend
         editBtn.addEventListener("click", function() {
 
-            editingFriendId = friend.id;
+            editingFriendId = friend._id || friend.id;
 
             friendName.value = friend.name;
-            friendBirthday.value = friend.birthday;
-            friendPassword.value = friend.password;
+            friendBirthday.value = friend.birthday.split("T")[0];
+            friendPassword.value = "";
             friendMessage.value = friend.message;
+
+            friendPassword.placeholder = "Leave blank to keep current password";
 
             if (submitBtn) {
                 submitBtn.textContent = "Update Friend";
@@ -245,31 +327,49 @@ linkBtn.addEventListener("click", async function() {
 
         });
 
-        // Delete Friend
-        deleteBtn.addEventListener("click", function() {
 
-            const confirmDelete = confirm(
-                "Are you sure you want to delete " +
-                friend.name + "?"
-            );
+        
+// Delete Friend through Backend
+deleteBtn.addEventListener("click", async function() {
 
-            if (confirmDelete) {
+    const confirmDelete = confirm(
+        "Are you sure you want to delete " + friend.name + "?"
+    );
 
-                friends = friends.filter(function(item) {
-                    return item.id !== friend.id;
-                });
+    if (!confirmDelete) {
+        return;
+    }
 
-                saveFriends();
-
-                displayFriends();
-
-                alert("Friend deleted successfully! 🗑️");
-
+    try {
+        const response = await fetch(
+            `${API_URL}/friends/${friend._id || friend.id}`,
+            {
+                method: "DELETE",
+                headers: {
+                    "Authorization": `Bearer ${adminToken}`
+                }
             }
+        );
 
-        });
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Unable to delete friend");
+        }
+
+        alert("Friend deleted successfully! 🗑️");
+
+        await loadFriends();
+
+    } catch (error) {
+        alert(error.message);
+    }
+
+});
+
 
         actionDiv.appendChild(editBtn);
+        actionDiv.appendChild(resetPasswordBtn);
         actionDiv.appendChild(deleteBtn);
         actionDiv.appendChild(linkBtn);
 
@@ -300,9 +400,81 @@ linkBtn.addEventListener("click", async function() {
 // Logout
 logoutBtn.addEventListener("click", function() {
 
+    sessionStorage.removeItem("birthdayVerseAdminToken");
+
     window.location.href = "admin.html";
 
 });
 
-// Load saved friends
-displayFriends();
+// Load friends from MongoDB
+loadFriends();
+
+// Admin Change Password
+const changePasswordForm = document.getElementById("changePasswordForm");
+
+changePasswordForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const currentPassword = document.getElementById("currentPassword").value;
+    const newPassword = document.getElementById("newPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+    const passwordMessage = document.getElementById("passwordMessage");
+
+    if (newPassword !== confirmPassword) {
+        passwordMessage.textContent = "New passwords do not match!";
+        return;
+    }
+
+    try {
+        const response = await fetch(`${API_URL}/admin/change-password`, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": `Bearer ${adminToken}`
+            },
+            body: JSON.stringify({
+                currentPassword,
+                newPassword,
+                confirmPassword
+            })
+        });
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            throw new Error(data.message || "Password change failed");
+        }
+
+        passwordMessage.textContent = "Password changed successfully! 🎉";
+
+        changePasswordForm.reset();
+
+        setTimeout(function() {
+            sessionStorage.removeItem("birthdayVerseAdminToken");
+            window.location.href = "admin.html";
+        }, 2000);
+
+    } catch (error) {
+        passwordMessage.textContent = error.message;
+    }
+});
+
+// Show / Hide Admin Passwords
+document.querySelectorAll(".toggle-password").forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        const targetId = button.dataset.target;
+        const passwordInput = document.getElementById(targetId);
+
+        if (passwordInput.type === "password") {
+            passwordInput.type = "text";
+            button.textContent = "🙈";
+        } else {
+            passwordInput.type = "password";
+            button.textContent = "👁️";
+        }
+
+    });
+
+});
