@@ -5,39 +5,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BirthdayVerse - Your Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
     <h1>🎂 BirthdayVerse</h1>
     <p id="loadingMessage">Preparing your birthday surprise...</p>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const friendId = params.get("id");
+    
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const friendId = params.get("id");
 
-        const friends = JSON.parse(
-            localStorage.getItem("birthdayVerseFriends")
-        ) || [];
+    if (friendId) {
 
-        const friend = friends.find(function(item) {
-            return String(item.id) === friendId;
-        });
+        sessionStorage.setItem(
+            "birthdayVerseTargetFriend",
+            friendId
+        );
 
-        if (friend) {
-            sessionStorage.setItem(
-                "birthdayVerseTargetFriend",
-                JSON.stringify({
-                    id: friend.id,
-                    name: friend.name
-                })
-            );
+        window.location.href = "index.html";
 
-            window.location.href = "index.html";
-        } else {
-            document.getElementById("loadingMessage").textContent =
-                "Friend not found! Please check your birthday link.";
-        }
-    </script>
+    } else {
+
+        document.getElementById("loadingMessage").textContent =
+            "Invalid birthday link! Please check your link.";
+
+    }
+</script>
+
+<button onclick="logoutFriend()" class="logout-btn">
+    🚪 Logout
+</button>
+
+<script>
+function logoutFriend() {
+    sessionStorage.removeItem("birthdayVerseFriendToken");
+    sessionStorage.removeItem("birthdayVerseLoggedFriend");
+    sessionStorage.removeItem("birthdayVerseTargetFriend");
+
+    window.location.href = "index.html";
+}
+</script>
+
 
 </body>
 </html>

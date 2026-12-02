@@ -218,3 +218,54 @@ button[type="submit"] {
             0 0 30px #7044d9;
     }
 }
+
+/* Admin Password Show/Hide */
+
+.admin-password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.admin-password-wrapper input {
+    width: 100%;
+    padding-right: 40px;
+    box-sizing: border-box;
+}
+
+#toggleAdminPassword {
+    position: absolute;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: auto;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 5px;
+}
+.logout-btn {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: inline-block;
+    width: fit-content !important;
+    min-width: 0;
+    max-width: max-content;
+    padding: 12px 22px;
+    background: #ff4757;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 9999;
+    transition: background 0.3s ease;
+}
+
+.logout-btn:hover {
+    background: #e84118;
+    transform: none !important;
+    width: fit-content !important;
+}
