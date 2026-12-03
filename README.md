@@ -96,58 +96,13 @@ BirthdayVerse/
         └── friendRoutes.js
 ```
 
-## 🚀 Live Demo
+## 🌐 Live Demo
 
-**Frontend:**  
+**Website:**  
 https://birthdayverse-1.onrender.com
 
-**Backend:**  
-https://birthdayverse-4y8q.onrender.com
-
-## 💻 Run Locally
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/syedzayarizvi/BirthdayVerse.git
-```
-
-### 2. Open the project
-
-```bash
-cd BirthdayVerse
-```
-
-### 3. Install backend dependencies
-
-```bash
-cd backend
-npm install
-```
-
-### 4. Configure environment variables
-
-Create a `.env` file inside the `backend` folder and configure:
-
-```env
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secure_secret
-ADMIN_USERNAME=your_admin_username
-ADMIN_PASSWORD=your_admin_password
-FRONTEND_URL=http://127.0.0.1:5500
-```
-
-Use your own credentials and keep the `.env` file private. Never upload secrets to GitHub.
-
-### 5. Start the backend
-
-```bash
-npm start
-```
-
-### 6. Open the frontend
-
-Open the project folder in VS Code and launch `index.html` using the Live Server extension.
+**Admin Login:**  
+https://birthdayverse-1.onrender.com/admin.html
 
 ## 📌 Project Status
 
@@ -155,7 +110,7 @@ Open the project folder in VS Code and launch `index.html` using the Live Server
 
 The project includes frontend functionality, backend APIs, MongoDB integration, authentication, and an admin dashboard.
 
-Further improvements and responsive design enhancements are ongoing.
+Further improvements, including mobile responsive design enhancements, are ongoing.
 
 ## 👨‍💻 Author
 
@@ -170,4 +125,4 @@ B.Tech Computer Science & Engineering
 
 ⭐ If you like this project, consider giving it a star on GitHub!
 
-Made with ❤️ for making birthdays more special.
+**Made with ❤️ for making birthdays more special.**
