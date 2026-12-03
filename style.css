@@ -244,3 +244,8 @@ button[type="submit"] {
     font-size: 17px;
     padding: 5px;
 }
+button[onclick*="admin.html"],
+button[onclick*="index.html"] {
+    margin-top: 15px;
+    margin-bottom: 10px;
+}

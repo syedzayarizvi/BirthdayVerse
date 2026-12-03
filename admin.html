@@ -42,15 +42,24 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="adminPassword">Admin Password</label>
+    <label for="adminPassword">Admin Password</label>
 
-                    <input
-                        type="password"
-                        id="adminPassword"
-                        placeholder="Enter admin password"
-                        required
-                    >
-                </div>
+    <div class="admin-password-wrapper">
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter admin password"
+            required
+        >
+
+        <button
+            type="button"
+            id="toggleAdminPassword"
+        >
+            👁️
+        </button>
+    </div>
+</div>
 
                 <button type="submit">
                     Login to Dashboard 🔑
@@ -59,6 +68,10 @@
                 <p id="adminMessage"></p>
 
             </form>
+
+            <button type="button" onclick="window.location.href='index.html'">
+    👤 Friend Login
+</button>
 
             <div class="footer">
                 BirthdayVerse Admin Panel ❤️
