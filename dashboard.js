@@ -213,7 +213,14 @@ function displayFriends() {
         nameHeading.textContent = "🎂 " + friend.name;
 
         const birthdayText = document.createElement("p");
-        birthdayText.textContent = "Birthday: " + friend.birthday;
+        const formattedBirthday = new Date(friend.birthday).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC"
+});
+
+birthdayText.textContent = "Birthday: " + formattedBirthday;
 
         const messageText = document.createElement("p");
         messageText.textContent = friend.message;

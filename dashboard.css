@@ -438,3 +438,23 @@ footer {
 .password-wrapper .toggle-password {
     right: 0px !important;
 }
+/* Responsive Friend Action Buttons */
+.friend-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    width: 100%;
+    margin-top: 20px;
+}
+
+.friend-actions button {
+    flex: 1 1 130px;
+    min-width: 0;
+    max-width: 100%;
+    padding: 10px 8px;
+    font-size: 13px;
+    white-space: normal;
+    overflow-wrap: break-word;
+    line-height: 1.4;
+    text-align: center;
+}

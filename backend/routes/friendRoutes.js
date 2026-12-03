@@ -23,11 +23,17 @@ const loginLimiter = rateLimit({
 router.post("/login", loginLimiter, async (req, res) => {
     try {
         const { name, password, friendId } = req.body;
-        if (!name || !password) {
-            return res.status(400).json({
-                message: "Name and password are required"
-            });
-        }
+       if (!name || !password || !friendId) {
+    return res.status(400).json({
+        message: "Valid birthday link, name and password are required"
+    });
+}
+
+if (!/^[a-f\d]{24}$/i.test(friendId)) {
+    return res.status(400).json({
+        message: "Invalid birthday link"
+    });
+}
 
         if (friendId && !/^[a-f\d]{24}$/i.test(friendId)) {
     return res.status(400).json({

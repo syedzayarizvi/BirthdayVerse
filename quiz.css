@@ -208,3 +208,56 @@ body {
         box-shadow: 0 0 35px rgba(168, 85, 247, 0.8);
     }
 }
+
+/* Quiz Options Layout */
+
+#options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
+    margin-top: 25px;
+}
+
+.option-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    padding: 14px 12px;
+    border-radius: 12px;
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+/* Next Question Button */
+
+#nextBtn {
+    margin-top: 20px;
+    min-height: 55px;
+}
+
+/* Mobile Responsive Quiz */
+
+@media (max-width: 600px) {
+
+    .quiz-container {
+        width: 94%;
+        padding: 22px 16px;
+    }
+
+    #options {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .option-btn {
+        min-height: 55px;
+        font-size: 16px;
+    }
+
+    #nextBtn {
+        width: 100%;
+    }
+
+}

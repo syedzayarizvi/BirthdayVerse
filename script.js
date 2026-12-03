@@ -44,6 +44,13 @@ form.addEventListener("submit", async function(event) {
         .value.trim();
 
     const password = passwordInput.value;
+    const friendId = sessionStorage.getItem("birthdayVerseTargetFriend");
+
+if (!friendId) {
+    message.textContent = "Please open your personal Birthday Link!";
+    message.style.color = "#ff7777";
+    return;
+}
 
     if (!name || !password) {
         message.textContent = "Please enter your details!";
@@ -63,7 +70,7 @@ form.addEventListener("submit", async function(event) {
                 body: JSON.stringify({
                 name,
                 password,
-                friendId: sessionStorage.getItem("birthdayVerseTargetFriend")
+                friendId: friendId
                 })
             }
         );
