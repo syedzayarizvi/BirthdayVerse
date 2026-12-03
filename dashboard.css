@@ -334,3 +334,107 @@ footer {
     background: #dc2626;
     transform: translateY(-2px);
 }
+/* Change Admin Password Section */
+
+#changePasswordForm {
+    max-width: 450px;
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+#changePasswordForm label {
+    color: #e2d8f5;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#changePasswordForm input {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid rgba(198, 167, 255, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    font-size: 14px;
+    outline: none;
+    box-sizing: border-box;
+}
+
+#changePasswordForm input:focus {
+    border-color: #c6a7ff;
+    box-shadow: 0 0 8px rgba(198, 167, 255, 0.3);
+}
+
+#changePasswordForm button {
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #a78bfa, #ec4899);
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 8px;
+}
+
+#changePasswordForm button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+#passwordMessage {
+    font-size: 14px;
+    color: #4ade80;
+    margin-top: 5px;
+}
+/* Password Show/Hide */
+
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+
+.password-wrapper input {
+    padding-right: 50px !important;
+}
+
+.password-wrapper .toggle-password {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: transparent;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 17px;
+    padding: 5px;
+}
+
+.password-wrapper .toggle-password:hover {
+    transform: translateY(-50%);
+    opacity: 0.8;
+}
+/* Fix Password Toggle Button Position */
+
+.password-wrapper .toggle-password {
+    position: absolute !important;
+    top: 50% !important;
+    right: 12px !important;
+    transform: translateY(-50%) !important;
+    transition: none !important;
+    animation: none !important;
+    margin: 0 !important;
+    z-index: 2;
+}
+
+.password-wrapper .toggle-password:hover {
+    transform: translateY(-50%) !important;
+    transition: none !important;
+    animation: none !important;
+}
+.password-wrapper .toggle-password {
+    right: 0px !important;
+}
