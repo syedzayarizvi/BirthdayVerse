@@ -458,3 +458,49 @@ footer {
     line-height: 1.4;
     text-align: center;
 }
+
+/* Premium Birthday Music Section */
+
+#friendMusic {
+    width: 100%;
+    padding: 15px 18px;
+    margin-top: 10px;
+    background: linear-gradient(135deg, #24183f, #39245c);
+    color: #ffffff;
+    border: 1px solid rgba(190, 150, 255, 0.45);
+    border-radius: 14px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.2);
+}
+
+#friendMusic:hover {
+    border-color: #d5a6ff;
+    box-shadow: 0 0 15px rgba(190, 130, 255, 0.3);
+    transform: translateY(-2px);
+}
+
+#friendMusic:focus {
+    border-color: #d8a4ff;
+    box-shadow: 0 0 0 3px rgba(190, 130, 255, 0.2);
+}
+
+#friendMusic option {
+    background: #24183f;
+    color: #ffffff;
+    padding: 12px;
+    font-size: 15px;
+}
+
+/* Birthday Music Label */
+
+label[for="friendMusic"] {
+    display: block;
+    color: #d9b8ff;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}

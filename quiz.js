@@ -85,6 +85,7 @@ const nextBtn = document.getElementById("nextBtn");
 const quizBox = document.getElementById("quizBox");
 const resultBox = document.getElementById("resultBox");
 
+
 // Open Birthday Surprise
 
 document.getElementById("surpriseBtn").addEventListener("click", function() {
@@ -92,24 +93,79 @@ document.getElementById("surpriseBtn").addEventListener("click", function() {
     document.getElementById("surpriseBtn").style.display = "none";
 
     document.querySelector(".quiz-container > h1").style.display = "none";
-    
+
     document.querySelector(".quiz-container > p").style.display = "none";
 
     document.querySelector("#resultBox > h2").style.display = "none";
-    
+
     document.getElementById("score").style.display = "none";
-    
+
     document.getElementById("resultMessage").style.display = "none";
-    
+
     document.querySelector("#resultBox button[onclick='restartQuiz()']").style.display = "none";
-    
-    document.getElementById("resultMessage").style.display = "none";
 
     document.getElementById("birthdaySurprise").style.display = "block";
 
     createConfetti();
 
+    // Play Music Selected by Admin
+const birthdayMusic = document.getElementById("birthdayMusic");
+const musicBtn = document.getElementById("musicBtn");
+
+const savedFriend = JSON.parse(
+    sessionStorage.getItem("birthdayVerseLoggedFriend") || "{}"
+);
+
+const musicFiles = {
+    classic: "assets/music/classic.mp3",
+    piano: "assets/music/piano.mp3",
+    party: "assets/music/party.mp3",
+    cheerful: "assets/music/cheerful.mp3"
+};
+
+const selectedMusic = savedFriend.music || "classic";
+
+if (selectedMusic === "none") {
+    musicBtn.style.display = "none";
+} else {
+    birthdayMusic.src = musicFiles[selectedMusic] || musicFiles.classic;
+
+    birthdayMusic.play()
+        .then(function() {
+            musicBtn.textContent = "⏸️ Pause Birthday Music";
+        })
+        .catch(function() {
+            musicBtn.textContent = "▶️ Play Birthday Music";
+        });
+}
 });
+
+// Music Play / Pause Control
+
+document.getElementById("musicBtn").addEventListener("click", function() {
+
+    const birthdayMusic = document.getElementById("birthdayMusic");
+    const musicBtn = document.getElementById("musicBtn");
+
+    if (birthdayMusic.paused) {
+
+        birthdayMusic.play()
+            .then(function() {
+                musicBtn.textContent = "⏸️ Pause Birthday Music";
+            })
+            .catch(function() {
+                musicBtn.textContent = "▶️ Play Birthday Music";
+            });
+
+    } else {
+
+        birthdayMusic.pause();
+        musicBtn.textContent = "▶️ Play Birthday Music";
+
+    }
+
+});
+
 
 // Display Question
 

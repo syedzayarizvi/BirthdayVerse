@@ -21,7 +21,15 @@ const friendSchema = new mongoose.Schema({
     message: {
         type: String,
         default: "May your life be filled with happiness and success!"
-    }
+    },
+    
+
+music: {
+    type: String,
+    enum: ["classic", "piano", "party", "cheerful", "none"],
+    default: "classic"
+}
+
 });
 
 const Friend = mongoose.model("Friend", friendSchema);

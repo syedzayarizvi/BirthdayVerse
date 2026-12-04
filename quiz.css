@@ -6,54 +6,62 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #141e30, #5b21b6);
+    font-family: 'Trebuchet MS', Arial, sans-serif;
+    background: radial-gradient(circle at top, #44206b, #160b2e 65%, #090516);
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
     color: white;
+    padding: 20px 0;
 }
 
 .quiz-container {
     width: 90%;
     max-width: 550px;
     padding: 35px;
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.10);
     border: 1px solid rgba(255, 255, 255, 0.2);
-    border-radius: 20px;
+    border-radius: 24px;
     text-align: center;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.35);
 }
 
 .quiz-container h1 {
     margin-bottom: 15px;
-    color: #d8b4fe;
+    color: #f5d0fe;
 }
 
 .quiz-container p {
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    line-height: 1.6;
 }
 
 .quiz-container h3 {
     margin-bottom: 20px;
 }
 
-.quiz-container input {
-    width: 100%;
-    padding: 14px;
-    border-radius: 10px;
-    border: none;
-    margin-bottom: 20px;
-    font-size: 16px;
-}
-
 .quiz-container button {
     padding: 14px 25px;
-    background: #a855f7;
+    background: linear-gradient(135deg, #9333ea, #ec4899);
     color: white;
     border: none;
-    border-radius: 10px;
+    border-radius: 12px;
     cursor: pointer;
+    font-weight: bold;
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.quiz-container button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 20px rgba(236, 72, 153, 0.4);
+}
+
+.quiz-container button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .progress-container {
@@ -92,56 +100,149 @@ body {
     transition: all 0.3s ease;
 }
 
-#birthdaySurprise {
+#options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    width: 100%;
     margin-top: 25px;
-    padding: 25px 15px;
-    border-radius: 20px;
-    background: linear-gradient(135deg, #581c87, #be185d);
+}
+
+.option-btn {
+    width: 100%;
+    min-width: 0;
+    min-height: 60px;
+    padding: 14px 12px;
+    border-radius: 12px;
+    font-size: 17px;
+    line-height: 1.4;
+    overflow-wrap: break-word;
+}
+
+#nextBtn {
+    margin-top: 20px;
+    min-height: 55px;
+}
+
+/* Birthday Surprise */
+
+#birthdaySurprise {
+    position: relative;
+    overflow: hidden;
+    margin-top: 25px;
+    padding: 35px 20px;
+    border-radius: 25px;
+    background: linear-gradient(145deg, #581c87, #9d174d, #be185d);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.5);
     animation: surpriseFade 1s ease;
 }
 
+#birthdaySurprise::before {
+    content: "✨";
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    font-size: 25px;
+    animation: sparkle 2s infinite;
+}
+
+#birthdaySurprise::after {
+    content: "✨";
+    position: absolute;
+    bottom: 15px;
+    right: 20px;
+    font-size: 25px;
+    animation: sparkle 2s infinite reverse;
+}
+
 #birthdaySurprise h1 {
-    color: #ffffff;
-    font-size: 30px;
-    margin-bottom: 15px;
+    color: #fff7ad;
+    font-size: 32px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 12px #facc15, 0 0 25px #f472b6;
+    animation: titleGlow 2s infinite alternate;
 }
 
 #birthdaySurprise h2 {
     color: #fce7f3;
-    margin: 15px 0;
+    margin: 18px 0;
 }
 
 #birthdaySurprise p {
     color: #ffffff;
-    line-height: 1.6;
+    line-height: 1.8;
+    font-size: 17px;
+}
+
+#friendName {
+    color: #fff7ad;
+    animation: nameGlow 2s ease-in-out infinite alternate;
+    text-shadow: 0 0 10px #ff69b4, 0 0 25px #ec4899;
+    letter-spacing: 1px;
 }
 
 .birthday-cake {
-    font-size: 75px;
-    margin: 20px;
+    font-size: 85px;
+    margin: 25px 0;
     animation: cakeBounce 1.5s infinite;
+    filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.5));
 }
 
 #surpriseBtn {
-    background: linear-gradient(90deg, #a855f7, #ec4899);
+    background: linear-gradient(90deg, #f59e0b, #ec4899, #9333ea);
     color: white;
-    padding: 14px 25px;
-    border: none;
+    padding: 16px 28px;
     border-radius: 30px;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: bold;
-    cursor: pointer;
+    box-shadow: 0 5px 25px rgba(236, 72, 153, 0.4);
 }
 
+#friendLogoutBtn {
+    margin-top: 15px;
+    background: rgba(255, 255, 255, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+/* Music Control */
+
+#musicBtn {
+    margin: 12px auto;
+    display: inline-block;
+    background: linear-gradient(90deg, #f59e0b, #ec4899);
+    border-radius: 30px;
+    padding: 12px 22px;
+}
+
+/* Animations */
+
 @keyframes cakeBounce {
-    0%, 100% { transform: translateY(0); }
-    50% { transform: translateY(-12px); }
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-12px) rotate(3deg); }
 }
 
 @keyframes surpriseFade {
-    from { opacity: 0; transform: scale(0.9); }
+    from { opacity: 0; transform: scale(0.85); }
     to { opacity: 1; transform: scale(1); }
 }
+
+@keyframes titleGlow {
+    from { text-shadow: 0 0 10px #facc15; }
+    to { text-shadow: 0 0 25px #facc15, 0 0 40px #ec4899; }
+}
+
+@keyframes nameGlow {
+    from { transform: scale(1); }
+    to { transform: scale(1.06); }
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 0.4; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.3); }
+}
+
+/* Confetti */
 
 #confetti-container {
     position: fixed;
@@ -164,83 +265,13 @@ body {
 }
 
 @keyframes confettiFall {
-    0% {
-        transform: translateY(0) rotate(0deg);
-    }
-    100% {
-        transform: translateY(110vh) rotate(720deg);
-    }
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(110vh) rotate(720deg); }
 }
 
-#friendName {
-    animation: nameGlow 2s ease-in-out infinite alternate;
-    text-shadow: 0 0 10px #ff69b4,
-                 0 0 20px #ec4899,
-                 0 0 30px #a855f7;
-    letter-spacing: 1px;
-}
-
-@keyframes nameGlow {
-    from {
-        transform: scale(1);
-        text-shadow: 0 0 10px #ff69b4;
-    }
-
-    to {
-        transform: scale(1.08);
-        text-shadow: 0 0 20px #ff69b4,
-                     0 0 35px #a855f7;
-    }
-}
-
-#birthdaySurprise {
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 0 25px rgba(236, 72, 153, 0.4);
-    animation: surpriseGlow 3s ease-in-out infinite alternate;
-}
-
-@keyframes surpriseGlow {
-    from {
-        box-shadow: 0 0 15px rgba(236, 72, 153, 0.3);
-    }
-    to {
-        box-shadow: 0 0 35px rgba(168, 85, 247, 0.8);
-    }
-}
-
-/* Quiz Options Layout */
-
-#options {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-    margin-top: 25px;
-}
-
-.option-btn {
-    width: 100%;
-    min-width: 0;
-    min-height: 60px;
-    padding: 14px 12px;
-    border-radius: 12px;
-    font-size: 17px;
-    line-height: 1.4;
-    overflow-wrap: break-word;
-}
-
-/* Next Question Button */
-
-#nextBtn {
-    margin-top: 20px;
-    min-height: 55px;
-}
-
-/* Mobile Responsive Quiz */
+/* Mobile Responsive */
 
 @media (max-width: 600px) {
-
     .quiz-container {
         width: 94%;
         padding: 22px 16px;
@@ -260,4 +291,47 @@ body {
         width: 100%;
     }
 
+    #birthdaySurprise {
+        padding: 30px 15px;
+    }
+
+    #birthdaySurprise h1 {
+        font-size: 26px;
+    }
+
+    #birthdaySurprise p {
+        font-size: 15px;
+    }
+
+    .birthday-cake {
+        font-size: 70px;
+    }
+}
+
+/* Floating Birthday Decorations */
+
+.birthday-decorations {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    margin: 15px 0;
+    font-size: 30px;
+}
+
+.birthday-decorations span {
+    display: inline-block;
+    animation: balloonFloat 2.5s ease-in-out infinite alternate;
+}
+
+.birthday-decorations span:nth-child(even) {
+    animation-delay: 0.8s;
+}
+
+@keyframes balloonFloat {
+    from {
+        transform: translateY(8px) rotate(-8deg);
+    }
+    to {
+        transform: translateY(-15px) rotate(8deg);
+    }
 }

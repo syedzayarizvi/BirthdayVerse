@@ -120,6 +120,7 @@ friendForm.addEventListener("submit", async function(event) {
     const birthday = friendBirthday.value;
     const password = friendPassword.value;
     const message = friendMessage.value.trim();
+    const music = friendMusic.value;
 
     if (!name || !birthday || !message) {
         alert("Please fill all the details!");
@@ -149,12 +150,13 @@ friendForm.addEventListener("submit", async function(event) {
                     "Content-Type": "application/json",
                     "Authorization": `Bearer ${adminToken}`
                 },
-                body: JSON.stringify({
-                    name,
-                    birthday,
-                    message,
-                    ...(isEditing ? {} : { password })
-                })
+               body: JSON.stringify({
+    name,
+    birthday,
+    message,
+    music,
+    ...(isEditing ? {} : { password })
+})
             }
         );
 
@@ -221,6 +223,17 @@ function displayFriends() {
 });
 
 birthdayText.textContent = "Birthday: " + formattedBirthday;
+const musicText = document.createElement("p");
+
+const musicNames = {
+    classic: "🎂 Classic Birthday",
+    piano: "🎹 Soft Piano",
+    party: "🎉 Party Celebration",
+    cheerful: "😊 Cheerful Music",
+    none: "🔇 No Music"
+};
+
+musicText.textContent = "Music: " + (musicNames[friend.music] || "🎂 Classic Birthday");
 
         const messageText = document.createElement("p");
         messageText.textContent = friend.message;
@@ -323,6 +336,7 @@ linkBtn.addEventListener("click", async function() {
             friendBirthday.value = friend.birthday.split("T")[0];
             friendPassword.value = "";
             friendMessage.value = friend.message;
+            friendMusic.value = friend.music || "classic";
 
             friendPassword.placeholder = "Leave blank to keep current password";
 
@@ -382,6 +396,7 @@ deleteBtn.addEventListener("click", async function() {
 
         card.appendChild(nameHeading);
         card.appendChild(birthdayText);
+        card.appendChild(musicText);
         card.appendChild(messageText);
         card.appendChild(actionDiv);
 

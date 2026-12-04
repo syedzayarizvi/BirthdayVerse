@@ -82,7 +82,8 @@ const friend = await Friend.findOne({
                 id: friend._id,
                 name: friend.name,
                 birthday: friend.birthday,
-                message: friend.message
+                message: friend.message,
+                music: friend.music || "classic"
             }
         });
 
@@ -97,7 +98,17 @@ const friend = await Friend.findOne({
 // Friend Registration API
 router.post("/register", verifyAdmin, async (req, res) => {
     try {
-        const { name, birthday, password, message } = req.body;
+        const { name, birthday, password, message, music } = req.body;
+
+        const allowedMusic = ["classic", "piano", "party", "cheerful", "none"];
+
+const selectedMusic = music || "classic";
+
+if (!allowedMusic.includes(selectedMusic)) {
+    return res.status(400).json({
+        message: "Invalid music selection."
+    });
+}
 
         if (!name || !birthday || !password) {
             return res.status(400).json({
@@ -126,11 +137,12 @@ if (!strongPassword.test(password)) {
         const hashedPassword = await bcrypt.hash(password, 12);
 
         const newFriend = new Friend({
-            name: name.trim(),
-            birthday,
-            password: hashedPassword,
-            message
-        });
+    name: name.trim(),
+    birthday,
+    password: hashedPassword,
+    message,
+    music: selectedMusic
+});
 
         await newFriend.save();
 
@@ -140,7 +152,8 @@ if (!strongPassword.test(password)) {
                 id: newFriend._id,
                 name: newFriend.name,
                 birthday: newFriend.birthday,
-                message: newFriend.message
+                message: newFriend.message,
+                music: newFriend.music
             }
         });
 
@@ -171,11 +184,24 @@ router.get("/", verifyAdmin, async (req, res) => {
 // Update Friend (Admin Only)
 router.put("/:id", verifyAdmin, async (req, res) => {
     try {
-        const { name, birthday, message } = req.body;
+        const { name, birthday, message, music } = req.body;
+
+const allowedMusic = ["classic", "piano", "party", "cheerful", "none"];
+
+if (music !== undefined && !allowedMusic.includes(music)) {
+    return res.status(400).json({
+        message: "Invalid music selection."
+    });
+}
 
         const updatedFriend = await Friend.findByIdAndUpdate(
             req.params.id,
-            { name, birthday, message },
+            {
+    name,
+    birthday,
+    message,
+    ...(music !== undefined ? { music } : {})
+},
             { new: true, runValidators: true }
         ).select("-password");
 
