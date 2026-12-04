@@ -19,6 +19,52 @@ const friendName = document.getElementById("friendName");
 const friendBirthday = document.getElementById("friendBirthday");
 const friendPassword = document.getElementById("friendPassword");
 const friendMessage = document.getElementById("friendMessage");
+// Birthday Music Preview
+const friendMusic = document.getElementById("friendMusic");
+const previewMusicBtn = document.getElementById("previewMusicBtn");
+
+const musicFiles = {
+    classic: "assets/music/classic.mp3",
+    piano: "assets/music/piano.mp3",
+    party: "assets/music/party.mp3",
+    cheerful: "assets/music/cheerful.mp3"
+};
+
+let previewAudio = null;
+let isPreviewPlaying = false;
+
+// Play / Stop Music
+previewMusicBtn.addEventListener("click", function() {
+
+    if (isPreviewPlaying && previewAudio) {
+        previewAudio.pause();
+        previewAudio.currentTime = 0;
+        previewAudio = null;
+        isPreviewPlaying = false;
+
+        previewMusicBtn.textContent = "▶️ Preview Music";
+        return;
+    }
+
+    const selectedMusic = friendMusic.value;
+
+    if (selectedMusic === "none") {
+        alert("No Music is selected!");
+        return;
+    }
+
+    previewAudio = new Audio(musicFiles[selectedMusic]);
+    previewAudio.loop = true;
+
+    previewAudio.play().then(function() {
+        isPreviewPlaying = true;
+        previewMusicBtn.textContent = "⏸️ Stop Preview";
+    }).catch(function(error) {
+        console.error("Music Preview Error:", error);
+        alert("Unable to play music. Please try again.");
+    });
+
+});
 
 // Backend Authentication
 const API_URL = "https://birthdayverse-4y8q.onrender.com/api";
@@ -85,6 +131,16 @@ addFriendBtn.addEventListener("click", function() {
 
 // Close Modal
 function closeFriendModal() {
+
+    // Stop Music Preview
+    if (previewAudio) {
+        previewAudio.pause();
+        previewAudio.currentTime = 0;
+        previewAudio = null;
+    }
+
+    isPreviewPlaying = false;
+    previewMusicBtn.textContent = "▶️ Preview Music";
 
     friendModal.style.display = "none";
 
