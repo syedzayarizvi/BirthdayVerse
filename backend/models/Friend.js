@@ -28,7 +28,37 @@ music: {
     type: String,
     enum: ["classic", "piano", "party", "cheerful", "none"],
     default: "classic"
-}
+},
+    questions: {
+        type: [
+            {
+                question: {
+                    type: String,
+                    required: true,
+                    trim: true
+                },
+
+                options: {
+                    type: [String],
+                    required: true,
+                    validate: {
+                        validator: function(value) {
+                            return value.length === 4 &&
+                                value.every(option => option.trim() !== "");
+                        },
+                        message: "Each question must have exactly 4 options."
+                    }
+                },
+
+                answer: {
+                    type: String,
+                    required: true,
+                    trim: true
+                }
+            }
+        ],
+        default: []
+    }
 
 });
 

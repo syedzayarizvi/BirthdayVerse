@@ -19,6 +19,139 @@ const friendName = document.getElementById("friendName");
 const friendBirthday = document.getElementById("friendBirthday");
 const friendPassword = document.getElementById("friendPassword");
 const friendMessage = document.getElementById("friendMessage");
+
+// Custom Quiz Questions
+const questionsContainer = document.getElementById("questionsContainer");
+const addQuestionBtn = document.getElementById("addQuestionBtn");
+
+let quizQuestions = [];
+
+
+// Add a New Quiz Question
+function addQuizQuestion(questionData = {}) {
+
+    const questionNumber = quizQuestions.length + 1;
+
+    const questionCard = document.createElement("div");
+    questionCard.className = "question-card";
+
+    questionCard.innerHTML = `
+        <h4>Question ${questionNumber}</h4>
+
+        <label>Question</label>
+        <input
+            type="text"
+            class="quiz-question"
+            placeholder="Enter your question"
+            value="${escapeHTML(questionData.question || "")}"
+            required
+        >
+
+        <label>Option 1</label>
+        <input type="text" class="quiz-option" required>
+
+        <label>Option 2</label>
+        <input type="text" class="quiz-option" required>
+
+        <label>Option 3</label>
+        <input type="text" class="quiz-option" required>
+
+        <label>Option 4</label>
+        <input type="text" class="quiz-option" required>
+
+        <label>Correct Answer</label>
+        <select class="quiz-answer" required>
+            <option value="">Select Correct Answer</option>
+        </select>
+
+        <button type="button" class="remove-question-btn">
+            🗑️ Remove Question
+        </button>
+    `;
+
+    const optionInputs = questionCard.querySelectorAll(".quiz-option");
+    const answerSelect = questionCard.querySelector(".quiz-answer");
+
+    optionInputs.forEach(function(input, index) {
+        input.value = questionData.options?.[index] || "";
+
+        input.addEventListener("input", updateAnswers);
+    });
+
+    function updateAnswers() {
+        const previousAnswer = answerSelect.value;
+
+        answerSelect.innerHTML =
+            '<option value="">Select Correct Answer</option>';
+
+        optionInputs.forEach(function(input) {
+            const option = input.value.trim();
+
+            if (option) {
+                const optionElement = document.createElement("option");
+                optionElement.value = option;
+                optionElement.textContent = option;
+                answerSelect.appendChild(optionElement);
+            }
+        });
+
+        if ([...answerSelect.options].some(
+            option => option.value === previousAnswer
+        )) {
+            answerSelect.value = previousAnswer;
+        }
+    }
+
+    updateAnswers();
+
+    if (questionData.answer) {
+        answerSelect.value = questionData.answer;
+    }
+
+    questionCard.querySelector(".remove-question-btn")
+        .addEventListener("click", function() {
+            questionCard.remove();
+            updateQuestionNumbers();
+        });
+
+    questionsContainer.appendChild(questionCard);
+
+    updateQuestionNumbers();
+}
+
+
+// Update Question Numbers
+function updateQuestionNumbers() {
+
+    const cards = questionsContainer.querySelectorAll(".question-card");
+
+    cards.forEach(function(card, index) {
+        card.querySelector("h4").textContent =
+            "Question " + (index + 1);
+    });
+}
+
+
+// Escape HTML
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, function(character) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[character];
+    });
+}
+
+
+// Add Question Button
+addQuestionBtn.addEventListener("click", function() {
+    addQuizQuestion();
+});
+
+
 // Birthday Music Preview
 const friendMusic = document.getElementById("friendMusic");
 const previewMusicBtn = document.getElementById("previewMusicBtn");
@@ -122,6 +255,9 @@ addFriendBtn.addEventListener("click", function() {
 
     friendForm.reset();
 
+    questionsContainer.innerHTML = "";
+    quizQuestions = [];
+
     if (submitBtn) {
         submitBtn.textContent = "Add Friend";
     }
@@ -145,6 +281,8 @@ function closeFriendModal() {
     friendModal.style.display = "none";
 
     friendForm.reset();
+    questionsContainer.innerHTML = "";
+    quizQuestions = [];
 
     editingFriendId = null;
 
@@ -177,6 +315,41 @@ friendForm.addEventListener("submit", async function(event) {
     const password = friendPassword.value;
     const message = friendMessage.value.trim();
     const music = friendMusic.value;
+
+
+// Collect Custom Quiz Questions
+const questionCards = questionsContainer.querySelectorAll(".question-card");
+
+const questions = [];
+
+for (const card of questionCards) {
+
+    const question = card.querySelector(".quiz-question").value.trim();
+
+    const options = Array.from(
+        card.querySelectorAll(".quiz-option")
+    ).map(input => input.value.trim());
+
+    const answer = card.querySelector(".quiz-answer").value;
+
+    if (
+        !question ||
+        options.length !== 4 ||
+        options.some(option => !option) ||
+        !answer ||
+        !options.includes(answer)
+    ) {
+        alert("Please complete all fields and select a correct answer for every question.");
+        return;
+    }
+
+    questions.push({
+        question,
+        options,
+        answer
+    });
+}
+
 
     if (!name || !birthday || !message) {
         alert("Please fill all the details!");
@@ -211,6 +384,7 @@ friendForm.addEventListener("submit", async function(event) {
     birthday,
     message,
     music,
+    questions,
     ...(isEditing ? {} : { password })
 })
             }
@@ -393,6 +567,16 @@ linkBtn.addEventListener("click", async function() {
             friendPassword.value = "";
             friendMessage.value = friend.message;
             friendMusic.value = friend.music || "classic";
+
+            // Load Existing Custom Quiz Questions
+               questionsContainer.innerHTML = "";
+               quizQuestions = [];
+
+               if (friend.questions && friend.questions.length > 0) {
+                friend.questions.forEach(function(question) {
+                  addQuizQuestion(question);
+                  });
+               }
 
             friendPassword.placeholder = "Leave blank to keep current password";
 

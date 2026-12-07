@@ -8,6 +8,40 @@ const rateLimit = require("express-rate-limit");
 const verifyFriend = require("../middleware/friendAuthMiddleware");
 
 const router = express.Router();
+// Validate Custom Quiz Questions
+function validateQuestions(questions) {
+
+    if (!Array.isArray(questions)) {
+        return false;
+    }
+
+    return questions.every(function(item) {
+
+        if (
+            !item.question ||
+            typeof item.question !== "string" ||
+            !Array.isArray(item.options) ||
+            item.options.length !== 4 ||
+            !item.answer
+        ) {
+            return false;
+        }
+
+        const options = item.options.map(option =>
+            typeof option === "string" ? option.trim() : ""
+        );
+
+        if (
+            !item.question.trim() ||
+            options.some(option => !option) ||
+            !options.includes(item.answer.trim())
+        ) {
+            return false;
+        }
+
+        return true;
+    });
+}
 
 // Friend Login Rate Limiter
 const loginLimiter = rateLimit({
@@ -98,7 +132,7 @@ const friend = await Friend.findOne({
 // Friend Registration API
 router.post("/register", verifyAdmin, async (req, res) => {
     try {
-        const { name, birthday, password, message, music } = req.body;
+        const { name, birthday, password, message, music, questions = [] } = req.body;
 
         const allowedMusic = ["classic", "piano", "party", "cheerful", "none"];
 
@@ -107,6 +141,12 @@ const selectedMusic = music || "classic";
 if (!allowedMusic.includes(selectedMusic)) {
     return res.status(400).json({
         message: "Invalid music selection."
+    });
+}
+
+if (!validateQuestions(questions)) {
+    return res.status(400).json({
+        message: "Invalid quiz questions. Each question must have exactly 4 valid options and a correct answer."
     });
 }
 
@@ -141,7 +181,7 @@ if (!strongPassword.test(password)) {
     birthday,
     password: hashedPassword,
     message,
-    music: selectedMusic
+    music: selectedMusic,questions
 });
 
         await newFriend.save();
@@ -184,13 +224,18 @@ router.get("/", verifyAdmin, async (req, res) => {
 // Update Friend (Admin Only)
 router.put("/:id", verifyAdmin, async (req, res) => {
     try {
-        const { name, birthday, message, music } = req.body;
+        const { name, birthday, message, music, questions } = req.body;
 
 const allowedMusic = ["classic", "piano", "party", "cheerful", "none"];
 
 if (music !== undefined && !allowedMusic.includes(music)) {
     return res.status(400).json({
         message: "Invalid music selection."
+    });
+}
+if (questions !== undefined && !validateQuestions(questions)) {
+    return res.status(400).json({
+        message: "Invalid quiz questions. Each question must have exactly 4 valid options and a correct answer."
     });
 }
 
@@ -200,7 +245,8 @@ if (music !== undefined && !allowedMusic.includes(music)) {
     name,
     birthday,
     message,
-    ...(music !== undefined ? { music } : {})
+    ...(music !== undefined ? { music } : {}),
+    ...(questions !== undefined ? { questions } : {})
 },
             { new: true, runValidators: true }
         ).select("-password");

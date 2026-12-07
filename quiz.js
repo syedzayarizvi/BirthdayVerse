@@ -31,6 +31,20 @@ async function verifyFriendSession() {
             return false;
         }
 
+        const friend = await response.json();
+
+sessionStorage.setItem(
+    "birthdayVerseLoggedFriend",
+    JSON.stringify(friend)
+);
+
+// Load Friend's Custom Questions
+if (Array.isArray(friend.questions) && friend.questions.length > 0) {
+    questions = friend.questions;
+} else {
+    questions = defaultQuestions;
+}
+
         return true;
 
     } catch (error) {
@@ -42,7 +56,8 @@ async function verifyFriendSession() {
 }
 // BirthdayVerse - Interactive Birthday Quiz
 
-const questions = [
+let questions = [];
+const defaultQuestions = [
     {
         question: "1. What is your friend's favourite colour?",
         options: ["White", "Blue", "Black", "Pink"],
@@ -351,7 +366,7 @@ try {
 
     let message = "";
 
-    if (score === 5) {
+    if (score === questions.length) {
         message = "Amazing! You know your friend very well! ❤️";
     } else if (score >= 3) {
         message = "Great! You know your friend quite well! 🎉";
