@@ -10,6 +10,8 @@ adminForm.addEventListener("submit", async function(event) {
 
     const message = document.getElementById("adminMessage");
 
+    sessionStorage.removeItem("birthdayVerseAdminToken");
+
     message.textContent = "Logging in...";
     message.style.color = "#c6a7ff";
 

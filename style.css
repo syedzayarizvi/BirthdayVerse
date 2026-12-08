@@ -232,7 +232,9 @@ button[type="submit"] {
     box-sizing: border-box;
 }
 
-#toggleAdminPassword {
+#toggleAdminPassword,
+#togglePassword,
+#toggleConfirmPassword {
     position: absolute;
     right: 0;
     top: 50%;
@@ -243,9 +245,14 @@ button[type="submit"] {
     cursor: pointer;
     font-size: 17px;
     padding: 5px;
+    margin: 0;
+    box-shadow: none;
 }
 button[onclick*="admin.html"],
 button[onclick*="index.html"] {
     margin-top: 15px;
     margin-bottom: 10px;
+}
+.create-admin-btn {
+    margin-top: 15px;
 }

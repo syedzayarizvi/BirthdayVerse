@@ -19,18 +19,115 @@ const adminLoginLimiter = rateLimit({
     }
 });
 
+// Admin Registration Rate Limiter
+const adminRegisterLimiter = rateLimit({
+    windowMs: 60 * 60 * 1000,
+    limit: 5,
+    standardHeaders: true,
+    legacyHeaders: false,
+    message: {
+        message: "Too many registration attempts. Please try again later."
+    }
+});
+
+// Admin Registration API
+router.post("/register", adminRegisterLimiter, async (req, res) => {
+    try {
+        const { username, password } = req.body;
+
+       if (
+    typeof username !== "string" ||
+    typeof password !== "string" ||
+    !username.trim() ||
+    !password
+) {
+    return res.status(400).json({
+        message: "Valid username and password are required."
+    });
+}
+
+const cleanUsername = username.trim();
+
+        if (!cleanUsername) {
+            return res.status(400).json({
+                message: "Username cannot be empty."
+            });
+        }
+
+        if (cleanUsername.length < 3 || cleanUsername.length > 30) {
+            return res.status(400).json({
+                message: "Username must be 3 to 30 characters long."
+            });
+        }
+
+        const strongPassword =
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+
+        if (!strongPassword.test(password)) {
+            return res.status(400).json({
+                message: "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character."
+            });
+        }
+
+        const existingAdmin = await Admin.findOne({
+            username: cleanUsername
+        });
+
+        if (existingAdmin) {
+            return res.status(409).json({
+                message: "This username is already taken."
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 12);
+
+        const newAdmin = await Admin.create({
+            username: cleanUsername,
+            password: hashedPassword
+        });
+
+        res.status(201).json({
+            message: "Admin account created successfully!",
+            admin: {
+                id: newAdmin._id,
+                username: newAdmin.username
+            }
+        });
+
+    } catch (error) {
+        if (error.code === 11000) {
+            return res.status(409).json({
+                message: "This username is already taken."
+            });
+        }
+
+        res.status(500).json({
+            message: "Unable to create admin account."
+        });
+    }
+});
+
 // Admin Login API
 router.post("/login", adminLoginLimiter, async (req, res) => {
     try {
         const { username, password } = req.body;
 
-        if (!username || !password) {
-            return res.status(400).json({
-                message: "Username and password are required"
-            });
-        }
+if (
+    typeof username !== "string" ||
+    typeof password !== "string" ||
+    !username.trim() ||
+    !password
+) {
+    return res.status(400).json({
+        message: "Valid username and password are required."
+    });
+}
 
-        const admin = await Admin.findOne({ username });
+const cleanUsername = username.trim();
+
+const admin = await Admin.findOne({
+    username: cleanUsername
+});
 
         if (!admin) {
             return res.status(401).json({
@@ -49,14 +146,15 @@ router.post("/login", adminLoginLimiter, async (req, res) => {
             });
         }
 
-        const token = jwt.sign(
-            {
-                role: "admin",
-                username: admin.username
-            },
-            process.env.JWT_SECRET,
-            { expiresIn: "2h" }
-        );
+       const token = jwt.sign(
+    {
+        role: "admin",
+        adminId: admin._id.toString(),
+        username: admin.username
+    },
+    process.env.JWT_SECRET,
+    { expiresIn: "2h" }
+);
 
         res.json({
             message: "Admin login successful!",
@@ -96,9 +194,7 @@ if (!strongPassword.test(newPassword)) {
             });
         }
 
-        const admin = await Admin.findOne({
-            username: req.admin.username
-        });
+       const admin = await Admin.findById(req.admin.adminId);
 
         if (!admin) {
             return res.status(404).json({

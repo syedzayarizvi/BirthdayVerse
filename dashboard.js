@@ -399,6 +399,15 @@ for (const card of questionCards) {
     return;
 }
 
+if (response.status === 401 || response.status === 403) {
+    sessionStorage.removeItem("birthdayVerseAdminToken");
+
+    alert("Your session has expired. Please login again.");
+
+    window.location.href = "admin.html";
+    return;
+}
+
 if (!response.ok) {
     throw new Error("Unable to load friends");
 }
@@ -556,7 +565,7 @@ linkBtn.addEventListener("click", async function() {
 
 });
 
-        
+
         // Edit Friend
         editBtn.addEventListener("click", function() {
 
@@ -589,7 +598,7 @@ linkBtn.addEventListener("click", async function() {
         });
 
 
-        
+
 // Delete Friend through Backend
 deleteBtn.addEventListener("click", async function() {
 

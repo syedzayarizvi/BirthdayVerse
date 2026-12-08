@@ -1,7 +1,9 @@
 
 const jwt = require("jsonwebtoken");
+const mongoose = require("mongoose");
+const Admin = require("../models/Admin");
 
-function verifyAdmin(req, res, next) {
+async function verifyAdmin(req, res, next) {
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -18,9 +20,20 @@ function verifyAdmin(req, res, next) {
             process.env.JWT_SECRET
         );
 
-        if (decoded.role !== "admin") {
+        if (
+            decoded.role !== "admin" ||
+            !mongoose.Types.ObjectId.isValid(decoded.adminId)
+        ) {
             return res.status(403).json({
-                message: "Admin access required."
+                message: "Valid admin account required."
+            });
+        }
+
+        const admin = await Admin.findById(decoded.adminId).select("_id");
+
+        if (!admin) {
+            return res.status(401).json({
+                message: "Admin account no longer exists. Please login again."
             });
         }
 

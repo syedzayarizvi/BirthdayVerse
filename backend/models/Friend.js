@@ -2,6 +2,14 @@
 const mongoose = require("mongoose");
 
 const friendSchema = new mongoose.Schema({
+
+        adminId: {
+        type: mongoose.Schema.Types.ObjectId,
+        ref: "Admin",
+        required: true,
+        index: true
+    },
+
     name: {
         type: String,
         required: true,
@@ -22,7 +30,7 @@ const friendSchema = new mongoose.Schema({
         type: String,
         default: "May your life be filled with happiness and success!"
     },
-    
+
 
 music: {
     type: String,

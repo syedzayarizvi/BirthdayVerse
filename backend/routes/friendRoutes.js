@@ -69,12 +69,6 @@ if (!/^[a-f\d]{24}$/i.test(friendId)) {
     });
 }
 
-        if (friendId && !/^[a-f\d]{24}$/i.test(friendId)) {
-    return res.status(400).json({
-        message: "Invalid birthday link"
-    });
-}
-
 const friend = await Friend.findOne({
     name: name.trim(),
     ...(friendId ? { _id: friendId } : {})
@@ -165,8 +159,9 @@ if (!strongPassword.test(password)) {
     });
 }
         const existingFriend = await Friend.findOne({
-            name: name.trim()
-        });
+    name: name.trim(),
+    adminId: req.admin.adminId
+});
 
         if (existingFriend) {
             return res.status(409).json({
@@ -177,11 +172,13 @@ if (!strongPassword.test(password)) {
         const hashedPassword = await bcrypt.hash(password, 12);
 
         const newFriend = new Friend({
+    adminId: req.admin.adminId,
     name: name.trim(),
     birthday,
     password: hashedPassword,
     message,
-    music: selectedMusic,questions
+    music: selectedMusic,
+    questions
 });
 
         await newFriend.save();
@@ -208,8 +205,9 @@ if (!strongPassword.test(password)) {
 // Get All Friends (Admin Only)
 router.get("/", verifyAdmin, async (req, res) => {
     try {
-        const friends = await Friend.find()
-            .select("-password");
+       const friends = await Friend.find({
+    adminId: req.admin.adminId
+}).select("-password");
 
         res.json(friends);
 
@@ -239,17 +237,20 @@ if (questions !== undefined && !validateQuestions(questions)) {
     });
 }
 
-        const updatedFriend = await Friend.findByIdAndUpdate(
-            req.params.id,
-            {
-    name,
-    birthday,
-    message,
-    ...(music !== undefined ? { music } : {}),
-    ...(questions !== undefined ? { questions } : {})
-},
-            { new: true, runValidators: true }
-        ).select("-password");
+        const updatedFriend = await Friend.findOneAndUpdate(
+    {
+        _id: req.params.id,
+        adminId: req.admin.adminId
+    },
+    {
+        name,
+        birthday,
+        message,
+        ...(music !== undefined ? { music } : {}),
+        ...(questions !== undefined ? { questions } : {})
+    },
+    { new: true, runValidators: true }
+).select("-password");
 
         if (!updatedFriend) {
             return res.status(404).json({
@@ -284,11 +285,14 @@ if (!strongPassword.test(newPassword || "")) {
 }
         const hashedPassword = await bcrypt.hash(newPassword, 12);
 
-        const friend = await Friend.findByIdAndUpdate(
-            req.params.id,
-            { password: hashedPassword },
-            { new: true }
-        );
+       const friend = await Friend.findOneAndUpdate(
+    {
+        _id: req.params.id,
+        adminId: req.admin.adminId
+    },
+    { password: hashedPassword },
+    { new: true }
+);
 
         if (!friend) {
             return res.status(404).json({
@@ -310,10 +314,10 @@ if (!strongPassword.test(newPassword || "")) {
 // Delete Friend (Admin Only)
 router.delete("/:id", verifyAdmin, async (req, res) => {
     try {
-        const deletedFriend = await Friend.findByIdAndDelete(
-            req.params.id
-        );
-
+       const deletedFriend = await Friend.findOneAndDelete({
+    _id: req.params.id,
+    adminId: req.admin.adminId
+});
         if (!deletedFriend) {
             return res.status(404).json({
                 message: "Friend not found"

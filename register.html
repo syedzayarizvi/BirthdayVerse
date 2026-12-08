@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>BirthdayVerse | Create Admin Account</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="stars"></div>
+
+    <div class="container">
+        <div class="card">
+
+            <div class="gift">📝</div>
+
+            <h1>Create Admin Account</h1>
+
+            <h2>Join BirthdayVerse!</h2>
+
+            <p class="description">
+                Create your own account and manage
+                your private birthday surprises.
+            </p>
+
+            <form id="registerForm">
+
+                <div class="input-group">
+                    <label for="username">Choose Username</label>
+
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Enter your username"
+                        maxlength="30"
+                        required
+                    >
+                </div>
+
+                <div class="input-group">
+    <label for="password">Create Password</label>
+
+    <div class="admin-password-wrapper">
+        <input
+            type="password"
+            id="password"
+            placeholder="Create a strong password"
+            required
+        >
+
+        <button type="button" id="togglePassword">
+            👁️
+        </button>
+    </div>
+</div>
+
+                <div class="input-group">
+    <label for="confirmPassword">Confirm Password</label>
+
+    <div class="admin-password-wrapper">
+        <input
+            type="password"
+            id="confirmPassword"
+            placeholder="Re-enter your password"
+            required
+        >
+
+        <button type="button" id="toggleConfirmPassword">
+            👁️
+        </button>
+    </div>
+</div>
+
+                <p class="description">
+                    Password must contain at least 8 characters,
+                    uppercase, lowercase, number and special character.
+                </p>
+
+                <button type="submit">
+                    Create Account 🚀
+                </button>
+
+                <p id="registerMessage"></p>
+
+            </form>
+
+            <button
+                type="button"
+                onclick="window.location.href='admin.html'"
+            >
+                🔑 Back to Admin Login
+            </button>
+
+            <div class="footer">
+                BirthdayVerse ❤️
+            </div>
+
+        </div>
+    </div>
+
+    <script src="register.js"></script>
+
+</body>
+</html>
