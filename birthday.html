@@ -18,7 +18,7 @@
     <h1>🎂 BirthdayVerse</h1>
     <p id="loadingMessage">Preparing your birthday surprise...</p>
 
-    
+
 <script>
     const params = new URLSearchParams(window.location.search);
     const friendId = params.get("id");
@@ -30,8 +30,7 @@
             friendId
         );
 
-        window.location.href = "index.html";
-
+       window.location.href = "friend-login.html?id=" + encodeURIComponent(friendId);
     } else {
 
         document.getElementById("loadingMessage").textContent =

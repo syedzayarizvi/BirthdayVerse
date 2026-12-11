@@ -2,7 +2,7 @@
 const friendToken = sessionStorage.getItem("birthdayVerseFriendToken");
 
 if (!friendToken) {
-    window.location.href = "index.html";
+    window.location.href = "friend-login.html";
 }
 
 // Verify Friend Token with Backend
@@ -27,7 +27,7 @@ async function verifyFriendSession() {
                 alert("Unable to verify your session. Please login again.");
             }
 
-            window.location.href = "index.html";
+            window.location.href = "friend-login.html";
             return false;
         }
 
@@ -50,7 +50,7 @@ if (Array.isArray(friend.questions) && friend.questions.length > 0) {
     } catch (error) {
         sessionStorage.removeItem("birthdayVerseFriendToken");
         sessionStorage.removeItem("birthdayVerseLoggedFriend");
-        window.location.href = "index.html";
+        window.location.href = "friend-login.html";
         return false;
     }
 }
@@ -259,7 +259,7 @@ document.getElementById("progressText").textContent =
         button.textContent = option;
         button.className = "option-btn";
 
-        
+
 button.addEventListener("click", function() {
     clearInterval(timerInterval);
 
@@ -356,7 +356,7 @@ try {
 } catch (error) {
     alert(error.message);
     sessionStorage.clear();
-    window.location.href = "index.html";
+    window.location.href = "friend-login.html";
     return;
 }
     resultBox.style.display = "block";
@@ -419,7 +419,7 @@ friendLogoutBtn.addEventListener("click", function() {
     sessionStorage.removeItem("birthdayVerseLoggedFriend");
     sessionStorage.removeItem("birthdayVerseTargetFriend");
 
-    window.location.href = "index.html";
+    window.location.href = "friend-login.html";
 });
 
 // Birthday Confetti Effect

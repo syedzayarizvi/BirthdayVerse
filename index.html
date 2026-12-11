@@ -2,19 +2,22 @@
 <!DOCTYPE html>
 <html lang="en">
 
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>BirthdayVerse – Create Magical Birthday Surprises</title>
+    <title>BirthdayVerse – Admin Portal | Create Birthday Surprises</title>
 
-    <meta name="description" content="Make birthdays unforgettable with personalized quizzes, cheerful music, beautiful celebrations, and heartfelt messages. Create magical birthday surprises with BirthdayVerse!">
+    <meta name="description" content="Welcome to BirthdayVerse Admin Portal. Sign in or create an account to manage friends and create personalized birthday surprises with quizzes, music, and celebrations.">
+
     <meta name="robots" content="index, follow">
 
-    <meta name="google-site-verification" content="qS943mdnlXU_zqYjNyM5XG0PftmmxKpvMnlstQql6Dc" />
+    <meta name="google-site-verification" content="qS943mdnlXU_zqYjNyM5XG0PftmmxKpvMnlstQql6Dc">
 
-    <meta property="og:title" content="BirthdayVerse – Create Magical Birthday Surprises">
-    <meta property="og:description" content="Make birthdays unforgettable with personalized quizzes, cheerful music, beautiful celebrations, and heartfelt messages. Create magical birthday surprises with BirthdayVerse!">    <meta property="og:url" content="https://birthdayverse-1.onrender.com">
+    <meta property="og:title" content="BirthdayVerse – Admin Portal">
+    <meta property="og:description" content="Manage friends and create personalized birthday surprises with BirthdayVerse.">
+    <meta property="og:url" content="https://birthdayverse-1.onrender.com">
     <meta property="og:type" content="website">
 
     <link rel="canonical" href="https://birthdayverse-1.onrender.com">
@@ -22,76 +25,83 @@
     <link rel="stylesheet" href="style.css">
 </head>
 
+
+
 <body>
+
     <div class="stars"></div>
+
     <div class="container">
         <div class="card">
 
-            <div class="gift">🎁</div>
+            <div class="gift">🔐</div>
 
-            <h1>BirthdayVerse</h1>
+            <h1>Admin Portal</h1>
 
-            <h2>A Little Surprise Awaits You!</h2>
+            <h2>Welcome Back, Admin!</h2>
 
-           
-<p class="description">
-    BirthdayVerse brings birthday surprises to life with
-    personalized quizzes, beautiful celebrations, cheerful
-    music, and heartfelt messages. Enter your details
-    to unlock your special birthday surprise!
-</p>
+            <p class="description">
+                Manage your friends and create beautiful
+                birthday surprises.
+            </p>
 
-
-            <form id="loginForm">
+            <form id="adminLoginForm">
 
                 <div class="input-group">
-                    <label for="username">Your Name</label>
+                    <label for="adminUsername">Admin Username</label>
+
                     <input
                         type="text"
-                        id="username"
-                        placeholder="Enter your name"
+                        id="adminUsername"
+                        placeholder="Enter admin username"
                         required
                     >
                 </div>
 
-                 
                 <div class="input-group">
-                  <label for="password">Secret Password</label>
+    <label for="adminPassword">Admin Password</label>
 
-                  <div class="password-box">
-                    <input
-                       type="password"
-                       id="password"
-                       placeholder="Enter your password"
-                       required
-                       >
+    <div class="admin-password-wrapper">
+        <input
+            type="password"
+            id="adminPassword"
+            placeholder="Enter admin password"
+            required
+        >
 
-                      <button type="button" id="togglePassword" class="eye-btn">
-                        👁️
-                      </button>
-                  </div>
-                </div>
-
+        <button
+            type="button"
+            id="toggleAdminPassword"
+        >
+            👁️
+        </button>
+    </div>
+</div>
 
                 <button type="submit">
-                    Unlock Your Surprise ✨
+                    Login to Dashboard 🔑
                 </button>
 
-                <p id="message"></p>
+                <p id="adminMessage"></p>
 
             </form>
 
-            <button type="button" onclick="window.location.href='admin.html'">
-    🔐 Admin Login
+            <button
+    type="button"
+    class="create-admin-btn"
+    onclick="window.location.href='register.html'"
+>
+    📝 Create Admin Account
 </button>
 
             <div class="footer">
-                Made with ❤️ just for you
+                BirthdayVerse Admin Panel ❤️
             </div>
 
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="admin.js"></script>
+
 </body>
 </html>

@@ -44,8 +44,14 @@ form.addEventListener("submit", async function(event) {
         .value.trim();
 
     const password = passwordInput.value;
-    const friendId = sessionStorage.getItem("birthdayVerseTargetFriend");
+    const params = new URLSearchParams(window.location.search);
+const urlFriendId = params.get("id");
 
+if (urlFriendId) {
+    sessionStorage.setItem("birthdayVerseTargetFriend", urlFriendId);
+}
+
+const friendId = sessionStorage.getItem("birthdayVerseTargetFriend");
 if (!friendId) {
     message.textContent = "Please open your personal Birthday Link!";
     message.style.color = "#ff7777";
