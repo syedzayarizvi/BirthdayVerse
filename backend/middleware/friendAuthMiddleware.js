@@ -1,6 +1,8 @@
-const jwt = require("jsonwebtoken");
 
-function verifyFriend(req, res, next) {
+const jwt = require("jsonwebtoken");
+const Friend = require("../models/Friend");
+
+async function verifyFriend(req, res, next) {
     const authHeader = req.headers.authorization;
 
     if (!authHeader || !authHeader.startsWith("Bearer ")) {
@@ -20,6 +22,23 @@ function verifyFriend(req, res, next) {
         if (decoded.role !== "friend") {
             return res.status(403).json({
                 message: "Friend access required."
+            });
+        }
+
+        const friend = await Friend.findById(decoded.friendId);
+
+        if (!friend) {
+            return res.status(401).json({
+                message: "Friend account not found."
+            });
+        }
+
+        if (
+            (decoded.tokenVersion ?? 0) !==
+            (friend.tokenVersion ?? 0)
+        ) {
+            return res.status(401).json({
+                message: "Session expired. Please login again."
             });
         }
 

@@ -95,7 +95,8 @@ const friend = await Friend.findOne({
         const token = jwt.sign(
             {
                 role: "friend",
-                friendId: friend._id.toString()
+                friendId: friend._id.toString(),
+                tokenVersion: friend.tokenVersion || 0
             },
             process.env.JWT_SECRET,
             {
@@ -270,29 +271,37 @@ if (questions !== undefined && !validateQuestions(questions)) {
     }
 });
 
+
 // Reset Friend Password (Admin Only)
 router.put("/:id/password", verifyAdmin, async (req, res) => {
     try {
         const { newPassword } = req.body;
 
         const strongPassword =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
+            /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
 
-if (!strongPassword.test(newPassword || "")) {
-    return res.status(400).json({
-        message: "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character."
-    });
-}
+        if (
+            typeof newPassword !== "string" ||
+            !strongPassword.test(newPassword)
+        ) {
+            return res.status(400).json({
+                message: "Password must contain at least 8 characters, one uppercase, one lowercase, one number and one special character."
+            });
+        }
+
         const hashedPassword = await bcrypt.hash(newPassword, 12);
 
-       const friend = await Friend.findOneAndUpdate(
-    {
-        _id: req.params.id,
-        adminId: req.admin.adminId
-    },
-    { password: hashedPassword },
-    { new: true }
-);
+        const friend = await Friend.findOneAndUpdate(
+            {
+                _id: req.params.id,
+                adminId: req.admin.adminId
+            },
+            {
+                $set: { password: hashedPassword },
+                $inc: { tokenVersion: 1 }
+            },
+            { new: true }
+        );
 
         if (!friend) {
             return res.status(404).json({
@@ -310,6 +319,7 @@ if (!strongPassword.test(newPassword || "")) {
         });
     }
 });
+
 
 // Delete Friend (Admin Only)
 router.delete("/:id", verifyAdmin, async (req, res) => {
